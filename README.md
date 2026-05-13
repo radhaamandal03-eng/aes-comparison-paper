@@ -5,7 +5,7 @@
 This repository contains the complete source code, raw data, and LaTeX source for the paper:
 
 > *AES-128 vs AES-256 for Image Encryption: Performance, Security, and Quality Analysis with Adaptive Selection Model*  
-> Anuradha Mandal, Madhuri Khasdev, Mr. Ritesh Pandey, Goverment Polytechnic college, Betul, India.
+> Anuradha Mandal, Madhuri Khasdev, Mr. Ritesh Pandey Head of Department & Lecturer CSE, Goverment Polytechnic college, Betul, India.
 
 ## 📄 Contents
 
