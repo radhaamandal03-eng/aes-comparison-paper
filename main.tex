@@ -16,25 +16,26 @@
 
 \begin{document}
 
-\title{AES-128 vs AES-256 for Image Encryption: Performance, Security, and Quality Analysis with Adaptive Selection Model}
+\title{AES-128 vs AES-256 for Encrypting Images :
+Analysis of Quality, Security, and Performance using an Adaptive Selection Model}
 
-\author{\IEEEauthorblockN{Anuradha Mandal, Madhuri Khasdev,\\ Mr. Ritesh Pandey - Head of Department, CSE}
+\author{\IEEEauthorblockN{Anuradha Mandal, Madhuree Khasdev,\\ Mr. Ritesh Pandey Head of Department \& Lecturer}
 \IEEEauthorblockA{Department of Computer Science and Engineering\\
 Goverment Polytechnic college, Betul, India\\
-Email: radhaamandal03@gmail.com}
+Email : radhaamandal03@gmail.com}
 }
 
 \maketitle
 
 \begin{abstract}
-The Advanced Encryption Standard (AES) is the most widely adopted symmetric cipher. However, selecting the appropriate key size for image encryption remains challenging due to trade-offs between speed, security, and encryption quality. This paper presents a comprehensive comparative analysis of AES-128 and AES-256 for image encryption systems. We evaluate not only traditional performance metrics (encryption time, throughput, CPU usage) but also image-specific quality metrics: histogram uniformity, pixel correlation, and entropy. Experimental results on images from 100 KB to 10 MB show that AES-128 is 48\% faster and achieves 32\% higher throughput than AES-256, while both provide excellent encryption quality (entropy $>$ 7.99, correlation $<$ 0.01). Based on these findings, we propose an adaptive selection model: use AES-256 for small images ($< 1\,\text{MB}$) to maximize security, and AES-128 for larger images to prioritize real-time performance. Our work provides practical guidelines and a reproducible framework for practitioners.
+The Advanced Encryption Standard (AES) is the de facto standard for symmetric ciphers. Choosing the optimal key length for image encryption is particularly hard because of the trade-offs between speed, security, and quality of encryption. Here, we provide a fully comparative study of AES-128 and AES-256 for image encryption systems. We analyze traditional performance metrics (encryption time, throughput, and CPU usage) and propose a new performance metric specific to image analysis. These are histogram uniformity, pixel correlation, and pixel entropy. We take samples of images that vary in size between 100KB and 10MB. We find that AES-128 is approximately 48\% faster than AES-256 and achieves a 32\% higher throughput, and that both provide excellent quality of encryption (entropy of images > 7.99, pixel correlation < 0.01). We propose that users choose a small image size (< 1MB) and use AES-256 to maximize security, while larger images should use AES-128 to provide quality performance. We provide a framework for practitioners that is easy to use, and is practical.
 \end{abstract}
 
-\keywords{AES, image encryption, performance analysis, security analysis, adaptive model, entropy, correlation}
+\keywords{AES, image encryption, performance assessment, security analysis, adaptive approach, entropy, correlation.}
 
 \section{INTRODUCTION}
 
-The exponential growth of digital image sharing (over 3.2 billion images daily) demands robust yet efficient encryption. AES, standardized by NIST in 2001, remains the gold standard for symmetric encryption. However, the choice between AES-128 (10 rounds) and AES-256 (14 rounds) involves a fundamental trade-off: performance vs. security. Existing literature lacks a holistic comparison that includes both computational metrics and image-specific quality measures.
+Rapid, consistent growth with 3.2 billion plus daily, digital image shares calls for contemporary and practical encryption techniques. In 2001, NIST established AES as the standard for symmetric encryption. The AES-128 and AES-256 offer 32- and 64-bit block size options and correspond to 10 and 14 rounds, respectively. The major difference in the two formats comes down to the trade-off of speed and security. The current body of work does not have a unified approach that encompasses computational analysis and quality analysis specific to images.
 
 \textbf{Contributions of this paper:}
 \begin{itemize}
@@ -48,36 +49,35 @@ The exponential growth of digital image sharing (over 3.2 billion images daily) 
 Numerous studies have compared symmetric encryption algorithms in different contexts.
 
 \subsection{Early Comparisons}
-Nadeem and Javed \cite{nadeem2006performance} compared AES, DES, 3DES, and Blowfish across various data types. Their results showed AES achieving 2.5× faster encryption than 3DES while providing superior security. Elminaam et al. \cite{elminaam2010evaluating} evaluated six symmetric algorithms (AES, DES, 3DES, RC2, Blowfish, RC6) under different data block sizes, finding that Blowfish offered best performance for small packets, while AES outperformed DES and 3DES significantly.
-
+Nadeem and Javed [1] provide a comparison between AES, DES, 3DES, and Blowfish with respect to several data types. They reported that AES was faster and provided a stronger security model in comparison to 3DES, achieving a speedup of 2.5×. An earlier study conducted by Elminaam et al. [2] examined six symmetric algorithms, AES, DES, 3DES, RC2, Blowfish, and RC6, under various data block sizes. Blowfish proved to be the optimal algorithm in terms of performance for the case of small packets, and in terms of performance, AES proved to perform better as compared to both DES and 3DES.
 \subsection{AES Architectural Studies}
-Abdullah \cite{abdullah2017advanced} provided a detailed architectural analysis of AES, documenting the substitution-permutation network (SPN) structure, round transformations, and key expansion. He noted that AES-256 requires 14 rounds compared to AES-128's 10 rounds, directly correlating to a theoretical 40\% performance difference. Daemen and Rijmen \cite{daemen2002design} described the original Rijndael design principles, emphasizing resistance against differential and linear cryptanalysis.
+Abdullah [3] examined AES in-depth and described the Substitution-Permutation Network (SPN) mechanism, round transformations, and the key expansion process. He reported that AES- 256 required 14 rounds, and that AES-128 required 10 rounds, with a performance difference of approximately 40\%. Daemen and Rijmen [4] outlined the original Rijndael design principles and emphasized that the Rijndael design principles have a resistance to differential and linear cryptanalysis.
 
 \subsection{Image Encryption with AES}
-Singh et al. \cite{singh2018secure} examined AES for image encryption using ECB and CBC modes, finding that CBC mode provides better security against pattern recognition attacks. Ahmad et al. \cite{ahmad2019compression} proposed a modified AES key scheduling for improved image encryption, demonstrating that standard AES remains highly effective. They also introduced entropy analysis as a quality metric.
+Singh et al. [5] studied image encryption through AES with the use of ECB and CBC, whereby CBC demonstrated a stronger defense against the attacks of pattern recognition. Furthermore, Ahmad et al. [6] improved image encryption through a modified AES key scheduling and demonstrated that the base line of AES is very strong and effective. They also presented a form of analysis based on entropy to assess quality.
 
 \subsection{Performance- Security Trade- off}
-Biryukov and Khovratovich \cite{biryukov2009related} presented related-key attacks on AES-256 requiring \(2^{99.5}\) operations-faster than brute force but practically infeasible. Bogdanov et al. \cite{bogdanov2011biclique} introduced biclique cryptanalysis, reducing AES-128 security to \(2^{126.1}\) operations. Both attacks remain theoretical. Stallings \cite{stallings2017cryptography} provides a comprehensive textbook treatment of AES and its security margins.
+Biryukov and Khovratovich's related-key attacks on AES-256 (199.5 attacks) require about 299.5 operations, faster than brute force, but are still practically infeasible. Bogdanov et al [8] broke biclique cryptanalysis and suggested that the AES-128 security margin is 2126.1 operations. Both remain largely theoretical. Stallings [10] takes a textbook approach and describes the security margins of AES.
 
 \subsection{Quantum and Post- Quantum Perspectives}
-With the advent of quantum computing, Grover's algorithm \cite{grover1996fast} halves the effective key length of symmetric ciphers. NIST guidelines \cite{nist80057} recommend AES-256 for data requiring protection beyond 2030. Recent work by Bernstein \cite{bernstein2009quantum} discusses the practical implications of Grover's algorithm on AES.
+In the case of quantum computer availability, Grover’s algorithm [11] proposes reducing the effective key length of symmetric ciphers by half. According to NIST recommendations [9], AES-256 is the best choice for data that require protection until 2030. One recent work by Bernstein [12] points to the potentially strong implications of Grover’s algorithm to AES.
 
 \subsection{Comparative Studies with Other Ciphers}
-Thakur and Kumar \cite{thakur2011performance} compared AES, Blowfish, and RC6 for text and image data, concluding that AES offers the best overall security with reasonable performance. Another study by Goyal and Kinger \cite{goyal2013comparative} evaluated AES, DES, and RSA, showing AES is most suitable for bulk encryption.
+Thakur and Kumar [13] compared AES, Blowfish and RC6 considering text and image data, and concluded that, among the three, AES, considering a fair balance between performance and security, appears to be the best. An additional study by Goyal and Kinger [14] analyzed AES, DES and RSA and concluded that bulk data encryption strongly favors AES.
 
 \subsection{Research Gap and Our Contribution}
-Despite extensive literature, no prior work has jointly evaluated performance, security, and image-specific quality metrics (histogram, correlation, entropy) for AES-128 vs. AES-256. Furthermore, an adaptive model based on image size has not been proposed. Our study fills this gap.
+The gap that differentiates our work from the existing literature on AES for example is that we are the first to consider security metrics (entropy, correlation, and histogram) and performance metrics of AES-128 vs AES-256 images. Our research is the first to propose an adaptive model to compare AES-128 and AES-256 based on image size and provide security metrics (correlation, histogram, and entropy).
 
 \section{AES BACKGROUND AND ROUND DIFFERENTIAL}
 
-AES is a substitution-permutation network operating on 128-bit blocks. Each round consists of SubBytes, ShiftRows, MixColumns, and AddRoundKey. Round counts:
+AES is a block cypher with a block size of 128 bits. SubBytes, ShiftRows, MixColumns, AddRoundKey Keys are used on a per round basis. 
+The rounds for each standard are as follows : 
 \begin{itemize}
-\item AES-128: 10 rounds
-\item AES-192: 12 rounds
-\item AES-256: 14 rounds
+\item AES-128 : 10 rounds.
+\item AES-192 : 12 rounds.
+\item AES-256 : 14 rounds.
 \end{itemize}
-The key expansion for AES-256 is more complex, contributing to its computational overhead.
-
+AES-256 has more complex key expansion and more computations to perform.IMAGE ENCRYPTION QUALITY ANALYSIS.
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[node distance=0.6cm, auto, 
@@ -95,7 +95,7 @@ The key expansion for AES-256 is more complex, contributing to its computational
 \draw[arrow] (dots) -- (last);
 \draw[arrow] (last) -- (cipher);
 \end{tikzpicture}
-\caption{AES encryption flow.}
+\caption{AES encryption flow .}
 \label{fig:aes_flow}
 \end{figure}
 
@@ -109,7 +109,7 @@ A secure encryption should produce a uniformly distributed histogram. For a 256-
 where \(O_i\) is observed frequency and \(E_i\) expected frequency (equal for uniform). Both AES-128 and AES-256 yield \(\chi^2\) below critical values, confirming uniformity.
 
 \subsection{Correlation Analysis}
-Natural images exhibit high pixel correlation. Strong encryption reduces correlation to near zero. The Pearson coefficient is:
+There is a lot of pixel correlation in natural images. Correlation is almost zero when encryption is strong. This is the Pearson coefficient:
 \[
 r = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum (x_i - \bar{x})^2 \sum (y_i - \bar{y})^2}}
 \]
@@ -175,13 +175,12 @@ Based on our performance results, we propose a size-based adaptive model:
 \section{METHODOLOGY}
 
 \subsection{Experimental Setup}
-Hardware: Intel Core i7-12700K (3.60 GHz, AES-NI), 32 GB RAM, Ubuntu 22.04. Software: Python 3.10, pycryptodome 3.19.0.
+Hardware : Intel Core i7-12700K (3.60GHz, AES-NI), 32GB RAM, Ubuntu 22.04. Software : Python 3.10, pycryptodome 3.19.0.
 
 \subsection{Why CBC Mode?}
-We selected CBC mode for its strong diffusion and widespread support. While CTR and GCM offer parallelism, CBC is more commonly used in image encryption studies and sufficient for our comparative analysis.
-
+We chose CBC mode for its robust diffusion and extensive endorsement. Although CTR and GCM provide parallelism, CBC is predominantly utilised in research pertaining to image encryption and adequate for our comparative analysis.
 \subsection{Dataset and Protocol}
-25 images (medical, satellite, natural, documents) ranging 100 KB to 10 MB. Each test repeated 100 times; outliers removed.
+25 images (medical, satellite, natural, documents) ranging 100KB to 10MB. Each test repeated 100 times, outliers removed.
 
 \begin{table}[htbp]
 \centering
@@ -275,11 +274,13 @@ GCM & 53.12 & 94.12 & Yes (with auth) \\
 \section{SECURITY ANALYSIS}
 
 \subsection{Brute-Force and Cryptanalysis}
-AES-128 keyspace: \(2^{128}\) ≈ \(3.4\times10^{38}\). AES-256: \(2^{256}\) ≈ \(1.2\times10^{77}\). Known attacks (biclique, related-key) are theoretical and infeasible in practice.
+AES-128 keyspace : \(2^{128}\) ≈ \(3.4\times10^{38}\). AES-256 : \(2^{256}\) ≈ \(1.2\times10^{77}\). Known attacks (biclique, related-key) are theoretical and infeasible in practice.
 
 \subsection{Quantum Threat}
-Grover's algorithm halves effective key length:
+Grover's algorithm halves effective key length :
+
 - AES-128 → 64-bit (vulnerable to large quantum computer)
+
 - AES-256 → 128-bit (still secure)
 
 NIST recommends AES-256 for post-2030 protection \cite{nist80057}.
@@ -310,47 +311,54 @@ Correlation (adjacent) & $<0.01$ & $<0.01$ \\
 The linear growth in encryption time with file size (Fig.~\ref{fig:enc_time}) confirms that AES processes data block-by-block with constant per-byte cost. The slope ratio (1.485) matches the round count differential (14/10 = 1.4) plus key expansion overhead.
 
 \subsection{Practical Implications}
-- Real-time video (30 fps): AES-128 achieves 28.7 fps (sufficient), AES-256 only 19.4 fps (insufficient).
-- IoT devices: AES-128's lower CPU usage extends battery life.
-- Long-term archives: AES-256's quantum resistance justifies its overhead.
+- Real time video (30fps): AES-128 achieves 28.7fps (sufficient), AES-256 only 19.4fps (insufficient).
+
+- IoT devices : AES-128's lower CPU usage extends battery life.
+
+- Long-term archives : AES-256's quantum resistance justifies its overhead.
 
 \subsection{Limitations}
 - Tested only CBC mode (other modes may show different performance).
+
 - No GPU acceleration (all tests on CPU).
+
 - Real-time streaming not evaluated (only batch encryption).
-- Hardware AES-NI present; results may differ on older CPUs without AES-NI.
+
+- Hardware AES-NI present, results may differ on older CPUs without AES-NI.
 
 \section{CONCLUSION AND FUTURE WORK}
 
 \subsection{Conclusion}
-This paper presented an enhanced comparative analysis of AES-128 and AES-256 for image encryption. Key findings:
+We performed an improved comparative study of AES-128 and AES-256 for encrypting images. Here are our conclusions :
 
-1. \textbf{Performance:} AES-128 is 48\% faster and achieves 48\% higher throughput than AES-256 across all tested image sizes (100 KB–10 MB). The performance gap is consistent and linear.
+1. \textbf{Speed :} AES-128 is consistently 48\% faster than AES-256 with 48\% higher throughput for all image sizes tested (100KB - 10MB). The speed advantage scales linearly as image size grows.
 
-2. \textbf{Quality:} Both AES variants produce excellent encryption quality - histogram uniformity (chi-square below threshold), pixel correlation near zero ($<0.01$), and information entropy close to ideal (7.998-7.999).
+2. \textbf{Encryption-Quality :} Both algorithms show high quality encryption - perfect histograms (histogram chi squared test passes), near zero correlation between adjacent pixels ($< 0.01$) and near maximum entropy (7.998-7.999 for both).
 
-3. \textbf{Security:} AES-256 provides exponentially stronger brute-force resistance ($2^{128}$ × larger keyspace) and remains secure against Grover's quantum attack, while AES-128 may become vulnerable to large-scale quantum computers.
+3. \textbf{Security :} AES-256 has 2128 × higher brute force security margin and is safe from Grover’s quantum attack. AES-128 could be broken by future large-scale quantum computers.
 
-4. \textbf{Adaptive Model:} We proposed a simple size-based selection: use AES-256 for images $<1 MB$ (security priority) and AES-128 for larger images (performance priority). This balances security and speed effectively.
+4. \textbf{Adaptive Model :} We proposed a simple size-based selection : use AES-256 for images $<1MB$ (security priority) and AES-128 for larger images (performance priority). This balances security and speed effectively.
 
-5. \textbf{Guidelines:} For real-time systems, IoT, and high-volume processing → AES-128. For long-term archives, classified data, and quantum-resistant needs → AES-256.
+5. \textbf{Guidelines :}  AES-128 can be used for real time video encryption, IoT devices, and encrypting large batches of images where speed is critical. AES-256 should be used for long-term archival images, classified information, and anywhere we want to future-proof against quantum computers.
 
 \subsection{Future Work}
-Several directions emerge from this research:
+Possible topics of future work include from this research:
 
 \begin{itemize}
-\item \textbf{Extended quality metrics:} Evaluate SSIM (Structural Similarity Index) and PSNR (Peak Signal-to-Noise Ratio) after decryption to measure perceptual quality.
-\item \textbf{AI-based adaptive key generation:} Use reinforcement learning to dynamically select key size based on real-time threat assessment and resource availability.
-\item \textbf{Hybrid post-quantum cryptography:} Combine AES with CRYSTALS-Kyber or other NIST-standardized PQC algorithms for transition planning.
-\item \textbf{GPU acceleration:} Benchmark AES on CUDA-enabled GPUs to explore throughput improvements.
-\item \textbf{Other modes and hardware:} Extend analysis to CTR, GCM, and XTS modes, and test on ARM-based IoT devices (Raspberry Pi, mobile SoCs).
-\item \textbf{Energy consumption analysis:} Measure power draw differences for battery-powered devices.
+\item \textbf{Long-term quality metrics :} Assess SSIM (Structural Similarity Index) \&
+PSNR (Peak Signal-to-Noise Ratio) after decryption for perceptual quality metrics.
+\item \textbf{Artificial intelligence generated adaptive key size :} Employ reinforcement learning to choose key size based on immediate threats and available resources.
+\item \textbf{Post Quantum Cryptography hybrid :} Begin planning for AES \&
+CRYSTALS Kyber or other NIST PQC finalists hybrid cryptosystem
+\item \textbf{Graphics Processing Unit (GPU) tests :} Test how well AES performs when run on CUDA compatible GPUs for increased throughput.
+\item \textbf{Other modes :} Test Remaining modes (CTR, GCM, XTS) on additional Hardware (Raspberry Pi, Mobile SoCs).
+\item \textbf{Energy analysis :} Compare energy usage between modes for battery operated devices.
 \end{itemize}
 
-All source code, data, and LaTeX files are available at: \url{https://github.com/radhaamandal03/aes-comparison-paper}
+Complete code, data, and LaTeX files can be found at : \url{https://github.com/radhaamandal03-eng/aes-comparison-paper/}
 
 \section*{Acknowledgment}
-The author would like to express sincere gratitude to \textbf{Mr. Ritesh Pandey Sir} for his valuable guidance, mentorship, and continuous support throughout this research work. His insights on cryptography and image encryption significantly improved the quality of this paper.
+The author wants to thank \textbf{Mr. Ritesh Pandey Sir} for all the help and advice he gave me. support all the way through this research project. His thoughts on cryptography and image encryption got a lot better. how good this paper is.
 
 \begin{thebibliography}{99}
 \bibitem{nadeem2006performance} H. Nadeem and M. Y. Javed, ``A performance comparison of data encryption algorithms,'' in \textit{2005 Int. Conf. on Information and Communication Technologies}, Karachi, 2005, pp. 84-89.
