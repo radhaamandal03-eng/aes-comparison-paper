@@ -1,10 +1,10 @@
-# AES-128 vs AES-256 for Image Encryption – Research Paper
+# AES-128 vs AES-256 for Image Encryption - Research Paper
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 This repository contains the complete source code, raw data, and LaTeX source for the paper:
 
-> *AES-128 vs AES-256 for Image Encryption: Performance, Security, and Quality Analysis with Adaptive Selection Model*  
+> *AES-128 vs AES-256 for Encrypting Images : Analysis of Quality, Security, and Performance using an Adaptive Selection Model*  
 > Anuradha Mandal, Madhuri Khasdev, Mr. Ritesh Pandey Head of Department & Lecturer CSE, Goverment Polytechnic college, Betul, India.
 
 ## 📄 Contents
